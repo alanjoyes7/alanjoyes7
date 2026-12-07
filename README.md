@@ -21,3 +21,10 @@ Computer Science and Engineering student at Adi Shankara Institute of Engineerin
 - [Student Dashboard](https://github.com/alanjoyes7/Decode-Internship) pairs a Chart.js dashboard with JSON and MongoDB storage options. [Try the demo](https://alanjoyes-student-dashboard.onrender.com/).
 - [Lifestyle-Based Health Pattern Discovery](https://github.com/alanjoyes7/lifestyle-longevity) explores self-reported health patterns in public NHANES data. [Open the dashboard](https://alanjoyes-nhanes.onrender.com/).
 - [Study Log](https://github.com/alanjoyes7/java-new) is a Java CLI for logging sessions and summarizing time by topic. [Get the Java release](https://github.com/alanjoyes7/java-new/releases/tag/v1.1.0).
+
+
+## Optional portfolio accounts
+
+The portfolio account page also supplies account UI for the hosted demos. It uses the official Firebase Auth web SDK for email/password sign-in, verification and reset. Until a Firebase project is configured, the page explains that accounts are pending and links back to the public demo.
+
+To activate it with Firebase Spark, register a web app and enable **Email/Password** Authentication. Add the public web app configuration to `portfolio/account/config.js` and authorize only the portfolio and participating project domains in Firebase Authentication. Deploy the updated portfolio. A sign-in session is scoped to the site where it began. This account UI does not sync project data or grant permissions to the projects’ configured backends.
