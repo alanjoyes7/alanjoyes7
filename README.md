@@ -98,9 +98,9 @@ For projects, collaborations or internships, find me on [LinkedIn](https://www.l
 <br>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=alanjoyes7&show_icons=true&include_all_commits=true&theme=github_dark&hide_border=true">
-  <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api?username=alanjoyes7&show_icons=true&include_all_commits=true&hide_border=true">
-  <img alt="GitHub statistics" src="https://github-readme-stats.vercel.app/api?username=alanjoyes7&show_icons=true&include_all_commits=true&hide_border=true" width="49%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=alanjoyes7&show_icons=true&theme=github_dark&hide_border=true">
+  <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api?username=alanjoyes7&show_icons=true&hide_border=true">
+  <img alt="GitHub statistics" src="https://github-readme-stats.vercel.app/api?username=alanjoyes7&show_icons=true&hide_border=true" width="49%">
 </picture>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=alanjoyes7&layout=compact&langs_count=8&theme=github_dark&hide_border=true">
