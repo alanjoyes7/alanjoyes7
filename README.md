@@ -24,7 +24,7 @@ I’m a Computer Science and Engineering student at Adi Shankara Institute of En
 | 🚑 **[Smart Hospital](https://github.com/alanjoyes7/SmartHospital)** | An invite-only monitoring console with synthetic vitals, saline levels, and fall alerts. React and Express serve the app, Turso stores the readings, and ESP32 firmware is ready for bench testing. | With an invite, watch a simulated reading arrive and open its history. [Open the app](https://smart-hospital-6ke9.onrender.com/) |
 | 🛣️ **[EchoMap](https://github.com/alanjoyes7/echomap)** | An Expo app that records phone accelerometer and gyroscope readings and flags possible road bumps. | Replay a ride and compare the flagged points with the movement trace. [Open EchoMap](https://alanjoyes-echomap.onrender.com/) |
 | 🍲 **[FoodResQ](https://github.com/alanjoyes7/FoodResQ)** | A food-rescue prototype that ranks nearby recipients and explains the order. | Try a surplus-food example and inspect why a recipient ranks first. [Try a match](https://alanjoyes-foodresq.onrender.com/) |
-| 🚆 **[IRCTC Redesigned](https://github.com/alanjoyes7/irctc-redesigned)** | An illustrated train-search page with station swapping and flexible-date controls. The railway art above is a nod to this project. | Run the project locally and try Bengaluru to Chennai, then swap the stations. |
+| 🚆 **[IRCTC Redesigned](https://github.com/alanjoyes7/irctc-redesigned)** | An illustrated train-search page with station swapping and flexible-date controls. The railway art above is a nod to this project. | Try Bengaluru to Chennai, then swap the stations. [Explore the route](https://irctc-redesigned.vercel.app/) |
 
 ## Under the hood · Smart Hospital
 
