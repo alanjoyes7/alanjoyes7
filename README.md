@@ -1,60 +1,43 @@
-<a href="https://alanjoyes-portfolio.onrender.com/">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/rail-night.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/rail-day.svg">
-    <img src="./assets/rail-day.svg" width="100%" alt="Alan Joyes · Kerala, India">
-  </picture>
-</a>
+<a href="https://alanjoyes-portfolio.onrender.com/"><img src="https://raw.githubusercontent.com/alanjoyes7/alanjoyes7/profile-live/studio.svg" width="100%" alt="Alan Joyes • A coding studio overlooking Kochi, with changing daylight and weather"></a>
 
 <p align="center">
-  <samp>
-    <a href="https://alanjoyes-portfolio.onrender.com/">portfolio</a> ·
-    <a href="https://www.linkedin.com/in/alan-joyes-2713aa338">linkedin</a> ·
-    <a href="mailto:alan.joyes7@gmail.com">email</a> ·
-    <a href="https://github.com/alanjoyes7?tab=repositories">repositories</a>
-  </samp>
-  <br>
-  <sub>Light mode is the day train. Dark mode is the night train.</sub>
+  <sub>Kochi, Kerala · The view follows local time and <a href="https://open-meteo.com/">weather from Open-Meteo</a>.</sub>
 </p>
 
-I’m Alan, a Computer Science and Engineering student at Adi Shankara Institute of Engineering and Technology in Kerala, India.
+<p align="center">
+  <a href="https://alanjoyes-portfolio.onrender.com/"><img src="./assets/night/portfolio.svg" width="124" alt="Portfolio"></a>&nbsp;<a href="https://www.linkedin.com/in/alan-joyes-2713aa338"><img src="./assets/night/linkedin.svg" width="124" alt="LinkedIn"></a>
+  <a href="mailto:alan.joyes7@gmail.com"><img src="./assets/night/email.svg" width="124" alt="Email"></a>&nbsp;<a href="https://github.com/alanjoyes7?tab=repositories"><img src="./assets/night/projects.svg" width="124" alt="Projects"></a>
+</p>
 
-I like building things that turn real-world questions into something testable. Can a phone help map rough roads? Can a dashboard make hospital monitoring easier to explore? Can surplus food reach the right recipient sooner?
+I’m **Alan Joyes**, a Computer Science and Engineering student at **Adi Shankara Institute of Engineering and Technology** in Kerala, India. I build web apps, mobile tools and IoT prototypes.
 
-Most of my time goes into web development, mobile apps, IoT prototypes and the occasional experiment that starts with “what if?”
+Can a phone map the bumps on my way home? That question led me to [EchoMap](https://github.com/alanjoyes7/echomap). You can [replay a sample ride](https://alanjoyes-echomap.onrender.com/) to see where the phone picked up rough patches.
 
-## The main stops
+## Featured projects
 
-| Project | The idea | Explore |
-| --- | --- | --- |
-| 🚑 **[Smart Hospital](https://github.com/alanjoyes7/SmartHospital)** | An educational patient-monitoring prototype with simulated vitals, saline-level monitoring and fall alerts. Includes a React dashboard, Node.js backend, Turso storage and an ESP32/MQTT hardware path. | [Open the dashboard](https://smart-hospital-6ke9.onrender.com/) |
-| 🛣️ **[EchoMap](https://github.com/alanjoyes7/echomap)** | A mobile road-condition experiment using phone motion sensors to identify possible potholes and rough-road events. | [Explore EchoMap](https://alanjoyes-echomap.onrender.com/) |
-| 🍲 **[FoodResQ](https://github.com/alanjoyes7/FoodResQ)** | A food-surplus redistribution prototype that helps compare nearby recipients and understand suggested matches. | [Try the app](https://alanjoyes-foodresq.onrender.com/) |
-| 🚆 **[IRCTC Redesigned](https://github.com/alanjoyes7/irctc-redesigned)** | A visual train-search redesign with station swapping and flexible-date interactions. The railway artwork above is a nod to this build. | [Explore the route](https://irctc-redesigned.vercel.app/) |
+<p align="center">
+  <a href="https://github.com/alanjoyes7/SmartHospital"><img src="./assets/night/hospital.svg" width="412" alt="Smart Hospital • Simulated patient monitoring and fall alerts • JavaScript"></a>
+  <a href="https://github.com/alanjoyes7/sustainable-future"><img src="./assets/night/diome.svg" width="412" alt="The Diome • Everyday waste disposal guidance • TypeScript"></a>
+  <a href="https://github.com/alanjoyes7/echomap"><img src="./assets/night/echomap.svg" width="412" alt="EchoMap • Map rough roads with GPS and phone motion sensors • TypeScript"></a>
+  <a href="https://github.com/alanjoyes7/FoodResQ"><img src="./assets/night/food.svg" width="412" alt="FoodResQ • Match surplus food with nearby pickup partners • TypeScript"></a>
+</p>
 
-## A closer look · Smart Hospital
+**Try a demo**  [Smart Hospital](https://smart-hospital-6ke9.onrender.com/) · [The Diome](https://alanjoyes-the-diome.onrender.com/) · [EchoMap](https://alanjoyes-echomap.onrender.com/) · [FoodResQ](https://alanjoyes-foodresq.onrender.com/)
 
-The hosted version uses synthetic readings, so the monitoring experience can be explored without connected medical hardware. The repository also contains a separate ESP32 and MQTT path for hardware bench testing.
+<details>
+<summary>Inside Smart Hospital</summary>
 
-```mermaid
-flowchart LR
-    A[Synthetic readings] --> C[Node.js validation]
-    B[ESP32 via MQTT] -. Hardware path .-> C
-    C --> D[History and alerts]
-    D --> E[React dashboard]
-```
+The demo uses synthetic readings for vitals, IV bag levels and fall alerts. For bench tests, ESP32 nodes can send readings over MQTT. I built this as an educational prototype for simulated use only.
 
-Useful starting points:
-- [Hosted deployment guide](https://github.com/alanjoyes7/SmartHospital/blob/main/docs/hosted.md)
-- [Hardware bench guide](https://github.com/alanjoyes7/SmartHospital/blob/main/docs/phase-1-hardware.md)
+[Hosted demo guide](https://github.com/alanjoyes7/SmartHospital/blob/main/docs/hosted.md) · [Hardware bench guide](https://github.com/alanjoyes7/SmartHospital/blob/main/docs/phase-1-hardware.md)
 
-*Smart Hospital is an educational prototype, not a clinical medical device.*
+</details>
 
-## More experiments
+<details>
+<summary>More projects</summary>
 
 | Project | What I explored |
 | --- | --- |
-| **[The Diome](https://github.com/alanjoyes7/sustainable-future)** | A waste-sorting PWA with browser-local functionality and optional Gemini classification. [Open the app](https://alanjoyes-the-diome.onrender.com/) |
 | **[AegisLab](https://github.com/alanjoyes7/AegisLab)** | A browser-local workspace for organizing security evidence, prioritizing findings and tracking remediation. [Open the workspace](https://alanjoyes-aegislab.onrender.com/) |
 | **[Household Electricity Profiles](https://github.com/alanjoyes7/electricity-consumption)** | Household energy-pattern exploration with clustering and PCA. [Open the dashboard](https://alanjoyes-electricity.onrender.com/) |
 | **[EcoTextile Marketplace](https://github.com/alanjoyes7/ecotextile-marketpkace)** | A marketplace concept for browsing and listing surplus textiles. [Open the demo](https://alanjoyes-ecotextile.onrender.com/) |
@@ -63,51 +46,43 @@ Useful starting points:
 | **[Lifestyle-Based Health Pattern Discovery](https://github.com/alanjoyes7/lifestyle-longevity)** | Exploring lifestyle patterns in public NHANES data. [Open the dashboard](https://alanjoyes-nhanes.onrender.com/) |
 | **[Study Log](https://github.com/alanjoyes7/java-new)** | A Java command-line tool for recording study sessions and summarizing time by topic. [View the release](https://github.com/alanjoyes7/java-new/releases/tag/v1.1.0) |
 
-<details>
-<summary>Other repositories and weekend experiments</summary>
-
-- [Vestiq](https://github.com/alanjoyes7/Vestiq)
-- [Hackathon Dead Stock Rebalancer](https://github.com/alanjoyes7/Hackathon_Dead_Stock_Rebalancer)
-- [MU FIFA 2026](https://github.com/alanjoyes7/mufifa-2026)
-- [GitHub Enablement Task](https://github.com/alanjoyes7/Github-Enablment-Task)
-
-See [all repositories](https://github.com/alanjoyes7?tab=repositories) for the full list.
+[All public repositories](https://github.com/alanjoyes7?tab=repositories)
 
 </details>
 
-## What I work with
+## Tools I use
 
 <p>
-  <img src="https://skillicons.dev/icons?i=html,css,js,ts,react,nodejs,express,python,java,flutter,dart,mongodb,mysql,firebase,git,github,linux" alt="Technologies and tools" />
+<picture>
+  <source media="(max-width: 680px)" srcset="./assets/night/stack-small.svg">
+  <img src="./assets/night/stack.svg" width="100%" alt="JavaScript, TypeScript, React, Node.js, Python, Flutter, MongoDB, MySQL, Git, Linux">
+</picture>
 </p>
 
-I’m especially interested in full-stack development, mobile applications, cloud technologies, cybersecurity and practical IoT systems.
+## GitHub activity
 
-## Say hi
+<p>
+<picture>
+  <source media="(max-width: 680px)" srcset="https://raw.githubusercontent.com/alanjoyes7/alanjoyes7/profile-live/languages-small.svg">
+  <img src="https://raw.githubusercontent.com/alanjoyes7/alanjoyes7/profile-live/languages.svg" width="100%" alt="Number of public repositories by primary language, excluding forks">
+</picture>
+</p>
 
-For projects, collaborations or internships, find me on [LinkedIn](https://www.linkedin.com/in/alan-joyes-2713aa338) or send an [email](mailto:alan.joyes7@gmail.com).
+<p>
+<picture>
+  <source media="(max-width: 680px)" srcset="https://raw.githubusercontent.com/alanjoyes7/alanjoyes7/profile-live/activity-small.svg">
+  <img src="https://raw.githubusercontent.com/alanjoyes7/alanjoyes7/profile-live/activity.svg" width="100%" alt="Weekly activity. Each illuminated floor represents one active day.">
+</picture>
+</p>
+
+<details>
+<summary>Watch the contribution snake</summary>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/alanjoyes7/alanjoyes7/profile-snake/snake-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/alanjoyes7/alanjoyes7/profile-snake/snake.svg">
-  <img width="100%" alt="My GitHub contribution graph, followed by a contribution snake" src="https://raw.githubusercontent.com/alanjoyes7/alanjoyes7/profile-snake/snake.svg">
+  <img width="100%" alt="A snake follows my GitHub contributions" src="https://raw.githubusercontent.com/alanjoyes7/alanjoyes7/profile-snake/snake.svg">
 </picture>
-
-<details>
-<summary>The receipts · GitHub stats</summary>
-<br>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=alanjoyes7&show_icons=true&theme=github_dark&hide_border=true">
-  <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api?username=alanjoyes7&show_icons=true&hide_border=true">
-  <img alt="GitHub statistics" src="https://github-readme-stats.vercel.app/api?username=alanjoyes7&show_icons=true&hide_border=true" width="49%">
-</picture>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=alanjoyes7&layout=compact&langs_count=8&theme=github_dark&hide_border=true">
-  <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=alanjoyes7&layout=compact&langs_count=8&hide_border=true">
-  <img alt="Most used programming languages" src="https://github-readme-stats.vercel.app/api/top-langs/?username=alanjoyes7&layout=compact&langs_count=8&hide_border=true" width="49%">
-</picture>
-
-![Contribution streak](https://streak-stats.demolab.com/?user=alanjoyes7&theme=transparent&hide_border=true&ring=F66039&fire=F66039)
 
 </details>
+
+For collaborations or internships, reach me on [LinkedIn](https://www.linkedin.com/in/alan-joyes-2713aa338) or [email me](mailto:alan.joyes7@gmail.com).
