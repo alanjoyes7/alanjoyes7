@@ -1,4 +1,6 @@
-export function charts({through,langs,weeks,best},save){
+import {city} from './city.mjs'
+export function charts(data,save){
+const {through,langs,weeks,best}=data
 const sum=a=>a.reduce((x,y)=>x+y,0)
 const total=sum(Object.values(langs))
 const active=sum(weeks)
@@ -61,46 +63,24 @@ function drawTower(x,y,h,c,i) {
 function languages(compact=false){
  let groups=Object.entries(langs).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'en'))
  if(groups.length>5)groups=groups.slice(0,4).concat([['Other',sum(groups.slice(4).map(t=>t[1]))]])
- const w=compact?630:920,h=compact?275:286
+ const w=compact?630:920,h=compact?284:286
  const cityY=200
- let panel=label(26,36,'Language skyline',compact?26:23,white,700)
- +label(w-26,35,`${total} public repos · forks excluded`,compact?18:16,lilac,500,'end')
+ let panel=label(26,36,'Language skyline',compact?25:23,white,700)
+ +label(w-26,35,`${total} original repos · share and count`,compact?18:16,lilac,500,'end')
  +farCity(w,cityY)+R(0,cityY,w,h-cityY,'#0f0c22')+R(0,cityY,w,2,'#6d3475')
  groups.forEach(([name,n],i)=>{
    const x=Math.round((i+.5)*(w-24)/groups.length)+12
    const c=[lemon,teal,violet,orange,pink][i]
    const z=Math.max(16,Math.round(n*117/groups[0][1]))
    panel+=drawTower(x,cityY-2,z,c,i)
-   panel+=label(x,compact?237:240,name,compact?18:19,white,650,'middle')+label(x,compact?261:265,`${n} ${n===1?'repo':'repos'}`,compact?17:16,c,600,'middle')
+   panel+=label(x,compact?237:240,name,compact?18:19,white,650,'middle')+label(x,compact?261:265,`${Math.round(100*n/total)}% · ${n}`,compact?17:16,c,600,'middle')
  })
  return frame(w,h,'Public repositories by primary language. '+groups.map(([name,n])=>name+' '+n).join(', ')+'.',panel)
-}
-function history(compact=false){
- const w=compact?630:920,h=compact?252:238
- const y=174
- let panel=label(25,36,'Weekly activity',compact?26:23,white,700)+label(w-25,35,`${active} active days   ·   ${best}-day best streak`,compact?18:16,lilac,500,'end')
- const moonX=Math.round(w*.727)
- if(weeks.slice(36,41).every(x=>x<3))panel+=G(moonX,84,'<circle r="48" fill="url(#glow)" opacity=".52"/><path d="M-7 -19A20 20 0 1 1 -19 6A18 18 0 0 0 -7 -19Z" fill="#ffe89f"/><path d="M23 -14h2v4h4v2h-4v4h-2v-4h-4v-2h4Z" fill="#ffeffb" class="light"/>')
- const step=(w-42)/weeks.length, bw=Math.floor(step-3)
- const high=Math.max(...weeks,1),unit=Math.floor(100/high)
- for (let i=0;i<weeks.length;i++){
-   let n=weeks[i],x=Math.round(22+i*step),c=[null,blue,teal,violet,pink,orange,lemon,white][n]
-   panel+=G(x,y,`<g class="tower" style="animation-delay:${(i*.016).toFixed(2)}s">`+(n?R(0,-n*unit-6,bw,n*unit+6,'#161431')+R(0,-n*unit-6,bw,n*unit+6,c,'opacity=".23"')+R(0,-n*unit-6,bw,3,c)+R(0,-n*unit-3,bw,3,c,'opacity=".38"')+many(n,j=>R(2,-(j+1)*unit+1,bw-4,unit-6,c,`opacity=".8" class="light" style="animation-delay:-${(.3*i+.7*j).toFixed(1)}s"`)):R(0,-6,bw,6,'#9c6ac0','opacity=".5"'))+'</g>')
- }
- panel+=R(0,y,w,h-y,'#100d23')+R(0,y,w,2,'#a44e9a')
- const dates=weeks.map((_,i)=>new Date(Date.parse(through+'T12:00:00Z')-7*86400000*(weeks.length-1-i)))
- for(let i=0;i<weeks.length;i++){
-   const d=dates[i];if(i>0&&d.getUTCMonth()===dates[i-1].getUTCMonth())continue
-   if(i>=weeks.length-2||i===0&&dates[1].getUTCMonth()!==d.getUTCMonth())continue
-   panel+=label(22+i*step,y+24,d.toLocaleDateString('en-US',{month:'short',timeZone:'UTC'}),compact?16:14,lilac)
- }
- panel+=label(22,h-14,'One floor per active day',compact?18:15,white)+label(w-22,h-14,`Through ${date}`,compact?18:15,lilac,500,'end')
- return frame(w,h,`Weekly activity through ${date}. ${active} active days, longest streak of ${best} days.`,panel)
 }
 for(const compact of [false,true]){
  const suffix=compact?'-small':''
  save('languages'+suffix,languages(compact))
- save('activity'+suffix,history(compact)+'\n<!-- through '+through+' -->')
+ save('activity'+suffix,city(data,compact)+'\n<!-- through '+through+' -->')
 }
 console.log({date,total,active,best})
 }

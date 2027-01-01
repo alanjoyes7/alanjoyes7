@@ -1,75 +1,92 @@
-
 const user='alanjoyes7'
 const github='https://api.github.com'
-async function get(url, body){
-  const token=process.env.GH_TOKEN
-  const headers={'User-Agent':user+'-profile'}
-  if (token&&url.startsWith(github+'/')) headers.Authorization='Bearer '+token
+async function get(endpoint,body){
+  const headers={'User-Agent':user+'-profile','Accept':'application/vnd.github+json'}
+  if(process.env.GH_TOKEN)headers.Authorization='Bearer '+process.env.GH_TOKEN
   const options=body?{method:'POST',body:JSON.stringify(body)}:{}
-  const res=await fetch(url,{...options,headers,signal:AbortSignal.timeout(18000)})
+  const res=await fetch(github+endpoint,{...options,headers,signal:AbortSignal.timeout(15000)})
   if(!res.ok)throw new Error('GitHub data request failed, HTTP '+res.status)
-  return url.startsWith(github+'/')?res.json():res.text()
+  return res.json()
 }
-async function repositoryLanguages(){
-  const counts=new Map()
+
+async function repositories(){
+  const repos=[]
   for(let page=1;page<=50;page++){
-    const repos=await get(`${github}/users/${user}/repos?type=owner&per_page=100&page=${page}`)
-    if(!Array.isArray(repos))throw new Error('Incomplete repository metadata')
-    for(const repo of repos){
-      if(repo.private||repo.fork)continue
-      const name=(repo.language||'Other').replace(/[&<>"']/g,'').slice(0,30)
-      counts.set(name,(counts.get(name)||0)+1)
-    }
-    if(repos.length<100)break
+    const batch=await get(`/users/${user}/repos?type=owner&sort=pushed&per_page=100&page=${page}`)
+    if(!Array.isArray(batch))throw new Error('Incomplete repository list')
+    repos.push(...batch.filter(repo=>repo.private===false&&repo.visibility==='public'&&repo.owner?.login===user))
+    if(batch.length<100)break
   }
-  if(counts.size===0)throw new Error('Empty language list')
-  return Object.fromEntries(counts)
+  if(!repos.length)throw new Error('Empty repository list')
+  return repos
 }
+
+export function summarize(repos){
+  const counts=new Map()
+  let stars=0
+  for(const repo of repos){
+    if(repo.fork)continue
+    const name=(repo.language||'Other').replace(/[&<>"']/g,'').slice(0,30)
+    counts.set(name,(counts.get(name)||0)+1)
+    stars+=repo.stargazers_count
+  }
+  if(!counts.size||!Number.isSafeInteger(stars))throw new Error('Incomplete repository statistics')
+  return {langs:Object.fromEntries(counts),stars,repos:repos.length}
+}
+
+// One most recent authored commit per project. Use the default branch so
+// scheduled commits to profile-live and profile-snake never appear here.
+export async function recent(repos,fetchJSON=get){
+  const candidates=repos.filter(r=>r.private===false&&r.visibility==='public'&&!r.fork&&
+    r.owner?.login===user&&/^[a-z0-9_.-]+$/i.test(r.name)&&r.size>0)
+  const commits=[]
+  for(const repo of candidates.slice(0,20)){
+    try {
+      const list=await fetchJSON(`/repos/${user}/${repo.name}/commits?author=${user}&per_page=1`)
+      const item=list?.[0]
+      if(!item||item.author?.login!==user||!/^[a-f0-9]{40}$/i.test(item.sha))continue
+      const time=Date.parse(item.commit.author.date)
+      if(!Number.isFinite(time))continue
+      const subject=String(item.commit.message).split(/\r?\n/)[0].replace(/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/g,' ').trim()
+      commits.push({repo:repo.name,sha:item.sha.slice(0,7),time,subject:subject.slice(0,80)})
+    }catch{console.warn('::warning::A project commit was unavailable.')}
+    if(commits.length>=3&&Date.parse(repo.pushed_at)<Math.min(...commits.map(c=>c.time)))break
+  }
+  return commits.sort((a,b)=>b.time-a.time).slice(0,3)
+}
+
 export function fromCalendar(calendar){
-  const days=calendar.weeks.flatMap(w=>w.contributionDays)
-  if(days.length<350||days.length>380)throw new Error('Incomplete contribution year')
-  let best=0, streak=0,previous
+  const source=calendar.weeks.flatMap(w=>w.contributionDays)
+  if(source.length<365||source.length>380)throw new Error('Incomplete contribution year')
+  const days=source.slice(-365)
+  let best=0,streak=0,previous
   const weeks=[]
   for(const day of days){
     const date=Date.parse(day.date+'T00:00:00Z')
-    if(!Number.isFinite(date)||!Number.isInteger(day.contributionCount)||day.contributionCount<0||
+    if(!Number.isFinite(date)||!Number.isSafeInteger(day.contributionCount)||day.contributionCount<0||
       (previous&&date-previous!==86400000))throw new Error('Inconsistent contribution dates')
     if(!weeks.length||new Date(date).getUTCDay()===0)weeks.push(0)
     if(day.contributionCount>0){weeks[weeks.length-1]++;streak++}else streak=0
     best=Math.max(best,streak)
     previous=date
   }
-  return {through:days.at(-1).date,weeks,best}
-}
-async function calendar(){
-  const q=`query { user(login:"alanjoyes7") { contributionsCollection { contributionCalendar { weeks { contributionDays { date contributionCount } } } } } }`
-  const r=await get(github+'/graphql',{query:q})
-  if(r.errors||!r.data?.user?.contributionsCollection)throw new Error('Contribution API unavailable')
-  return fromCalendar(r.data.user.contributionsCollection.contributionCalendar)
-}
-// Compatibility with the existing daily snake workflow if GraphQL is temporarily down.
-export function fromGrid(grid,through){
-  const days=[...grid.matchAll(/<rect class="c( c\w+)?" x="(\d+)" y="(\d+)"/g)]
-  const end=Date.parse(through+'T00:00:00Z')
-  if(days.length<360||days.length>371||new Date(end).getUTCDay()!==(days.length-1)%7)throw new Error('Unexpected snake grid')
-  const contributionDays=days.map(([,on,x,y],i)=>{
-    if(Number(x)!==2+16*Math.floor(i/7)||Number(y)!==2+16*(i%7))throw new Error('Unexpected grid coordinates')
-    return {date:new Date(end-(days.length-i-1)*86400000).toISOString().slice(0,10),contributionCount:on?1:0}
-  })
-  return fromCalendar({weeks:[{contributionDays}]})
-}
-async function snake(){
-  const last=await get(`${github}/repos/${user}/${user}/commits/profile-snake`)
-  const grid=await get(`https://raw.githubusercontent.com/${user}/${user}/${last.sha}/snake-dark.svg`)
-  const stamp=last.commit.author.date
-  if(Date.now()-Date.parse(stamp)>72*3600000)throw new Error('Snake grid out of date')
-  return fromGrid(grid,stamp.slice(0,10))
-}
-export async function refresh(){
-  const [langs,activity]=await Promise.all([repositoryLanguages(),calendar().catch(async e=>{
-    console.log('::warning::'+e.message+'. Checking the contribution snake.')
-    return snake()
-  })])
-  return {langs,...activity}
+  return {through:days.at(-1).date,weeks,best,days}
 }
 
+async function calendar(){
+  const query=`query { user(login:"alanjoyes7") {
+    followers { totalCount }
+    contributionsCollection { contributionCalendar { weeks { contributionDays { date contributionCount } } } }
+  } }`
+  const r=await get('/graphql',{query})
+  const person=r.data?.user
+  if(r.errors?.length||!person?.contributionsCollection||!Number.isSafeInteger(person.followers?.totalCount))
+    throw new Error('Contribution API unavailable')
+  return {...fromCalendar(person.contributionsCollection.contributionCalendar),followers:person.followers.totalCount}
+}
+export async function refresh(){
+  // The snake carries activity levels, not exact counts. Keep the last
+  // successful skyline on an outage instead of inventing tower heights.
+  const [repos,data]=await Promise.all([repositories(),calendar()])
+  return {...summarize(repos),...data,commits:await recent(repos)}
+}

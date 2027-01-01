@@ -1,5 +1,7 @@
-import {readFileSync,writeFileSync} from 'node:fs'
-export function studio({scene,rain,cloudy,fog,storm,phase}){
+import {moon,lunarPhase,festival,seasonStyle} from './sky.mjs'
+import {monitor} from './monitor.mjs'
+import {readFileSync} from 'node:fs'
+export function studio({scene,rain,cloudy,fog,storm,phase,lunar=lunarPhase(new Date()),theme='',commits=[]}){
 if(!['day','golden','overcast','night'].includes(scene))throw new Error('Unknown scene')
 const bg='data:image/webp;base64,'+readFileSync(new URL('./scenes/'+scene+'.webp',import.meta.url)).toString('base64')
 let seed=1234
@@ -45,6 +47,7 @@ const terminal=`<g font-family="ui-monospace,Consolas,monospace" font-weight="bo
 <text x="1544" y="481" fill="#75fff3">›</text>
 ${rect(1565,464,13,20,"#effcff",'class="cursor"')}</g>`
 
+const {slides,keyframes}=monitor(terminal,commits)
 const onlyNight=scene==='night'&&!cloudy
 const aperture=`<clipPath id="outside"><path clip-rule="evenodd" d="M34 125L116 39H1103L1179 151V465L1133 618H530L517 592L493 608L438 578L394 576L342 590L323 617H228L194 549L145 510L34 498Z M130 134H728V266H130Z M270 36H280V138H270Z M618 36H627V138H618Z"/></clipPath>`
 const mist=scene==='night'&&cloudy?`<g clip-path="url(#outside)"><rect width="1190" height="618" fill="url(#veil)"/></g>`:''
@@ -71,7 +74,7 @@ const daytimeBirds=scene==='day'||scene==='golden'?`<g clip-path="url(#outside)"
 
 return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1998 787" width="1998" height="787" role="img" aria-labelledby="title desc">
 <title id="title">Alan Joyes · Kochi, Kerala · ${phase}</title>
-<desc id="desc">${rain?"Rain falls outside. ":""}A train crosses the water outside a neon-lit coding studio. A cat sleeps by the window.</desc>
+<desc id="desc">${rain?"Rain falls outside. ":""}A train crosses the water outside a neon-lit coding studio. A cat sleeps by the window. ${theme?theme+' decorations. ':''}${onlyNight?lunar.name+'. ':''}${commits.length?'Recent public commits rotate on the monitor.':''}</desc>
 <style>
 @keyframes pass {from{transform:translateX(-450px)}to{transform:translateX(1240px)}}
 @keyframes shine {0%,100%,40%{opacity:.12}58%{opacity:.95}73%{opacity:.1}}
@@ -80,7 +83,8 @@ return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1
 @keyframes curl {0%{opacity:0;transform:translate(-2px,1px)}35%{opacity:.52}100%{opacity:0;transform:translate(6px,-37px)}}
 @keyframes neon {0%,100%,45%{opacity:.04}52%{opacity:.38}58%{opacity:.22}65%{opacity:.5}80%{opacity:.1}}
 @keyframes scroll {to{transform:translateY(-182px)}}
-@keyframes log {0%,50%,97%,100%{opacity:0}54%,93%{opacity:1}}
+${keyframes}
+${seasonStyle}
 @keyframes flash {0%,48%{opacity:1}50%,100%{opacity:0}}
 @keyframes shoot {0%,75%,95%,100%{opacity:0}75%{transform:translate(0,0)}79%{opacity:1}92%,100%{opacity:0;transform:translate(-213px,98px)}}
 .train{animation:pass 10.5s linear -4.2s infinite;transform:translateX(387px)}
@@ -90,7 +94,6 @@ return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1
 .wisp{animation:curl 3.8s ease-out infinite;opacity:0}
 .neon{animation:neon 7s ease-in-out infinite;opacity:.11}
 .lines{animation:scroll 7s steps(14) infinite}
-.log{animation:log 14s linear -4s infinite;opacity:0}
 .cursor{animation:flash 1.1s steps(1) infinite}
 .shoot{animation:shoot 9s linear infinite;opacity:0}
 @keyframes rain{to{transform:translate(-137px,760px)}}
@@ -111,7 +114,7 @@ return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1
 ${aperture}<linearGradient id="veil" x2="0" y2="1"><stop stop-color="#14152b" stop-opacity=".99"/><stop offset=".33" stop-color="#222344" stop-opacity=".96"/><stop offset=".67" stop-color="#273054" stop-opacity=".45"/><stop offset="1" stop-color="#273054" stop-opacity=".28"/></linearGradient></defs><g clip-path="url(#crop)">
 <image width="1998" height="787" xlink:href="${bg}"/>
 <rect x="138" y="141" width="583" height="118" fill="none" rx="6" stroke="#fffbff" stroke-width="5" class="neon"/>
-${mist}${daytimeBirds}
+${scene==='night'?moon(lunar,936,141,55,true):''}${mist}${daytimeBirds}${festival(theme,scene==='night')}
 <g opacity="${onlyNight?1:0}"><path class="shoot" fill="url(#streak)" d="M1038 63L1125 22L1042 66Z"/>
 ${stars.map(([x,y,s],i)=>star(x,y,s,i)).join('')}
 </g><g clip-path="url(#rail)"><g transform="translate(0 421)"><g class="train">${train}</g></g></g>
@@ -119,7 +122,7 @@ ${stars.map(([x,y,s],i)=>star(x,y,s,i)).join('')}
 ${array(43,i=>rect(reflections[i%reflections.length]-10+Math.round(13*rnd()),536+Math.round(69*rnd()),5+Math.round(17*rnd()),3,(scene==='night'?['#fff9b2','#74f6ff','#ff9bce']:['#fff6e9','#d7edff','#f8eefc'])[i%3],`class="drift" style="animation-delay:-${(3*rnd()).toFixed(1)}s"`))}
 ${weather}<g clip-path="url(#screen)">${rect(1537,319,254,178,'#14104c')}
 <g class="lines">${lines}<g transform="translate(0 182)">${lines}</g></g>
-<g class="log">${rect(1537,319,254,178,'#14104c')}${terminal}</g></g>
+${slides}</g>
 ${array(3,i=>`<text class="zz" style="animation-delay:-${i*1.23}s" x="531" y="593" font-family="monospace" font-size="${i==1?26:32}" font-weight="bold" fill="#ffeec7">z</text>`)}
 ${array(2,i=>`<path class="wisp" style="animation-delay:-${i*1.9}s" d="M1372 523q-9-10 2-18t-2-20q-9-7 4-15" stroke="#fff1c7" stroke-width="5" fill="none"/>`)}
 </g></svg>`

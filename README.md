@@ -1,4 +1,4 @@
-<a href="https://alanjoyes-portfolio.onrender.com/"><img src="https://raw.githubusercontent.com/alanjoyes7/alanjoyes7/profile-live/studio.svg" width="100%" alt="Alan Joyes • A coding studio overlooking Kochi, with changing daylight and weather"></a>
+<a href="https://alanjoyes-portfolio.onrender.com/"><img src="https://raw.githubusercontent.com/alanjoyes7/alanjoyes7/profile-live/studio.svg" width="100%" alt="Alan Joyes • A studio overlooking Kochi, with changing daylight, weather, moon phases and recent public commits on the monitor"></a>
 
 <p align="center">
   <a href="https://alanjoyes-portfolio.onrender.com/"><img src="./assets/night/portfolio.svg" width="124" alt="Portfolio"></a>&nbsp;<a href="https://www.linkedin.com/in/alan-joyes-2713aa338"><img src="./assets/night/linkedin.svg" width="124" alt="LinkedIn"></a>
@@ -6,6 +6,15 @@
 </p>
 
 I’m **Alan Joyes**, a Computer Science and Engineering student at **Adi Shankara Institute of Engineering and Technology** in Kerala, India. I build web apps, mobile tools and IoT prototypes.
+
+<p>
+<a href="https://raw.githubusercontent.com/alanjoyes7/alanjoyes7/profile-live/activity.svg">
+<picture>
+  <source media="(max-width: 680px)" srcset="https://raw.githubusercontent.com/alanjoyes7/alanjoyes7/profile-live/activity-small.svg">
+  <img src="https://raw.githubusercontent.com/alanjoyes7/alanjoyes7/profile-live/activity.svg" width="100%" alt="My contribution city over the last 365 days. Each building represents a day. Taller buildings mean more contributions. Bright roofs mark the busiest days.">
+</picture>
+</a>
+</p>
 
 ## Featured projects
 
@@ -64,19 +73,10 @@ The demo uses synthetic readings for vitals, IV bag levels and fall alerts. For 
 </picture>
 </p>
 
-## GitHub activity
-
 <p>
 <picture>
   <source media="(max-width: 680px)" srcset="https://raw.githubusercontent.com/alanjoyes7/alanjoyes7/profile-live/languages-small.svg">
-  <img src="https://raw.githubusercontent.com/alanjoyes7/alanjoyes7/profile-live/languages.svg" width="100%" alt="Number of public repositories by primary language, excluding forks">
-</picture>
-</p>
-
-<p>
-<picture>
-  <source media="(max-width: 680px)" srcset="https://raw.githubusercontent.com/alanjoyes7/alanjoyes7/profile-live/activity-small.svg">
-  <img src="https://raw.githubusercontent.com/alanjoyes7/alanjoyes7/profile-live/activity.svg" width="100%" alt="Weekly activity. Each illuminated floor represents one active day.">
+  <img src="https://raw.githubusercontent.com/alanjoyes7/alanjoyes7/profile-live/languages.svg" width="100%" alt="Share and count of original public repositories by primary language">
 </picture>
 </p>
 
