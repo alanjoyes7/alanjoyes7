@@ -1,19 +1,24 @@
 <a href="https://alanjoyes-portfolio.onrender.com/"><img src="https://raw.githubusercontent.com/alanjoyes7/alanjoyes7/profile-live/studio.svg" width="100%" alt="Alan Joyes • A coding studio overlooking Kochi, with changing daylight and weather"></a>
 
 <p align="center">
-  <sub>Kochi, Kerala · The view follows local time and <a href="https://open-meteo.com/">weather from Open-Meteo</a>.</sub>
-</p>
-
-<p align="center">
   <a href="https://alanjoyes-portfolio.onrender.com/"><img src="./assets/night/portfolio.svg" width="124" alt="Portfolio"></a>&nbsp;<a href="https://www.linkedin.com/in/alan-joyes-2713aa338"><img src="./assets/night/linkedin.svg" width="124" alt="LinkedIn"></a>
   <a href="mailto:alan.joyes7@gmail.com"><img src="./assets/night/email.svg" width="124" alt="Email"></a>&nbsp;<a href="https://github.com/alanjoyes7?tab=repositories"><img src="./assets/night/projects.svg" width="124" alt="Projects"></a>
 </p>
 
 I’m **Alan Joyes**, a Computer Science and Engineering student at **Adi Shankara Institute of Engineering and Technology** in Kerala, India. I build web apps, mobile tools and IoT prototypes.
 
-Can a phone map the bumps on my way home? That question led me to [EchoMap](https://github.com/alanjoyes7/echomap). You can [replay a sample ride](https://alanjoyes-echomap.onrender.com/) to see where the phone picked up rough patches.
-
 ## Featured projects
+
+<p align="center">
+<a href="https://poultrysense.onrender.com/">
+  <picture>
+    <source media="(max-width: 680px)" srcset="./assets/night/poultrysense-small.svg">
+    <img src="./assets/night/poultrysense.svg" width="100%" alt="PoultrySense • My flagship project for tracking birds and counting eggs with on-device computer vision">
+  </picture>
+</a>
+</p>
+
+A hen can hide an egg from the camera. [PoultrySense](https://poultrysense.onrender.com/) keeps it in the nest count until the farmer logs a collection.
 
 <p align="center">
   <a href="https://github.com/alanjoyes7/SmartHospital"><img src="./assets/night/hospital.svg" width="412" alt="Smart Hospital • Simulated patient monitoring and fall alerts • JavaScript"></a>
@@ -86,3 +91,5 @@ The demo uses synthetic readings for vitals, IV bag levels and fall alerts. For 
 </details>
 
 For collaborations or internships, reach me on [LinkedIn](https://www.linkedin.com/in/alan-joyes-2713aa338) or [email me](mailto:alan.joyes7@gmail.com).
+
+<sub>Weather data © [Open-Meteo](https://open-meteo.com/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)</sub>

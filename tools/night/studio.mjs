@@ -39,8 +39,8 @@ const lines=array(14,i=>{
 })
 const terminal=`<g font-family="ui-monospace,Consolas,monospace" font-weight="bold" font-size="24">
 <text x="1544" y="345" fill="#75fff3">$ projects</text>
-<text x="1544" y="383" fill="#ffbc5f">SmartHospital</text>
-<text x="1544" y="415" fill="#ec9df9">FoodResQ</text>
+<text x="1544" y="383" fill="#ffbc5f">PoultrySense</text>
+<text x="1544" y="415" fill="#ec9df9">SmartHospital</text>
 <text x="1544" y="447" fill="#7fdcff">EchoMap</text>
 <text x="1544" y="481" fill="#75fff3">›</text>
 ${rect(1565,464,13,20,"#effcff",'class="cursor"')}</g>`
