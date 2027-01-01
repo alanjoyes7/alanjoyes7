@@ -18,7 +18,7 @@ I’m **Alan Joyes**, a Computer Science and Engineering student at **Adi Shanka
 </a>
 </p>
 
-A hen can hide an egg from the camera. [PoultrySense](https://poultrysense.onrender.com/) keeps it in the nest count until the farmer logs a collection.
+A hen can hide an egg from the camera. [PoultrySense](https://poultrysense.onrender.com/) keeps it in the nest count until the farmer logs a collection. [View source](https://github.com/alanjoyes7/PoultrySense)
 
 <p align="center">
   <a href="https://github.com/alanjoyes7/SmartHospital"><img src="./assets/night/hospital.svg" width="412" alt="Smart Hospital • Simulated patient monitoring and fall alerts • JavaScript"></a>
