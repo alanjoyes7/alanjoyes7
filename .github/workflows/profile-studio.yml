@@ -1,0 +1,31 @@
+name: Kerala studio and GitHub stats
+on:
+  schedule:
+    - cron: '13,43 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/profile-studio.yml'
+      - 'tools/night/**'
+
+permissions:
+  contents: write
+concurrency:
+  group: profile-studio
+  cancel-in-progress: false
+
+jobs:
+  draw:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Check scene changes and activity counts
+        run: node --test tools/night/profile.test.mjs
+      - name: Refresh the studio and both chart sizes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tools/night/publish.sh
+
